@@ -30,3 +30,35 @@ Of course, to be abled to output something cool, your little script needs some i
 |height|The height of the captured image in pixels|
 |output_vars|A python `dict` where you can store variables to present|
 |output_figs|A python `dict` for matplotlib figures to be displayed in *HoloView*|
+
+## Examples
+### 1. Simple image display
+
+```python
+figure1 = plt.figure()  # Create new matplotlib figure
+plt.imshow(image)
+
+# Output the figure
+output_figs["Image 1"] = figure1
+```
+And that's basically it! Copy this example into the script editor in *HoloView*, take a picture and hit that *Run* button and you're ready to go.
+So what happens here? Well, first we create a figure using matplotlibs *pyplot* submodule. Its syntax might seem familiar to you if you have been working with Matlab or Octave before.
+Then, we put the image the script receives inside the figure and output it to a tab called *Image 1*.
+
+### 2. Desaturate image
+In this example, we are going to desaturate the image first using OpenCV and putting the gray-version onto another tab.
+
+```python
+# Convert the image from the RGB colorspace to a single channel
+gray_image = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
+
+figure1 = plt.figure()  # Create new matplotlib figure
+plt.imshow(image)
+
+figure2 = plt.figure()  # And another figure
+plt.imshow(gray_image, cmp='gray')  # Try removing that cmp parameter and watch the colors go crazy!
+
+# Output the figure
+output_figs["Color Image"] = figure1
+output_figs["Gray Image"] = figure2
+```
