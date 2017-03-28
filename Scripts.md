@@ -82,6 +82,7 @@ plt.axis('off')                                          # [4]
 plt.title('Edge Image')                                  # [5]
 ```
 ![Figure 3](img/ex3_figure1.jpg)
+
 Now, here are a couple of things to notice: First, the output image does not really look *"right"*. We'll change that later.
 Also, there are now two variables defined at the uppermost part of the script: `THRESHOLD_1` and `THRESHOLD_2` [1]. The Canny-Edge-Algorithm needs those parameters to produce the result, just as our script needs an input image.
 It is highly recommended by the authors of this software that you define your variable at the beginning of the script, so they are easy to find if you share your script with other users.
