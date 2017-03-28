@@ -44,6 +44,8 @@ output_figs["Image 1"] = figure1
 And that's basically it! Copy this example into the script editor in *HoloView*, take a picture and hit that *Run* button and you're ready to go.
 So what happens here? Well, first we create a figure using matplotlibs *pyplot* submodule. Its syntax might seem familiar to you if you have been working with Matlab or Octave before.
 Then, we put the image the script receives inside the figure and output it to a tab called *Image 1*.
+On the right side of the *Scripting* tab, you'll see a result similar to this:
+![Figure 1](img/ex1_figure1.jpg)
 
 ### 2. Desaturate image
 In this example, we are going to desaturate the image first using OpenCV and putting the gray-version onto another tab.
@@ -56,9 +58,31 @@ figure1 = plt.figure()  # Create new matplotlib figure
 plt.imshow(image)
 
 figure2 = plt.figure()  # And another figure
-plt.imshow(gray_image, cmp='gray')  # Try removing that cmp parameter and watch the colors go crazy!
+plt.imshow(gray_image, cmap='gray')  # Try removing that cmap parameter and watch the colors go crazy!
 
 # Output the figure
 output_figs["Color Image"] = figure1
 output_figs["Gray Image"] = figure2
 ```
+This script will produce to output tabs, one with the original image and its grayscale version:
+![Figure 2](img/ex2_figure1.jpg)
+As you can see, the colors are removed and it's a simple black/white photo.
+
+### 3. Find edges
+To show off some more advanced features of the libraries available, we'll find the edges in the next example. Also, we'll get rid of those axes displayed in each output figure.
+```python
+THRESHOLD_1 = 100                                        # [1]
+THRESHOLD_2 = 200
+gray_image = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)     # [2]
+edges = cv2.Canny(gray_image, THRESHOLD_1, THRESHOLD_2)  # [3]
+
+output_figs['Edges'] = plt.figure()
+plt.imshow(edges, cmap='gray')
+plt.axis('off')                                          # [4]
+plt.title('Edge Image')                                  # [5]
+```
+![Figure 3](img/ex3_figure1.jpg)
+Now, here are a couple of things to notice: First, the output image does not really look *"right"*. We'll change that later.
+Also, there are now two variables defined at the uppermost part of the script: `THRESHOLD_1` and `THRESHOLD_2` [1]. The Canny-Edge-Algorithm needs those parameters to produce the result, just as our script needs an input image.
+It is highly recommended by the authors of this software that you define your variable at the beginning of the script, so they are easy to find if you share your script with other users.
+Before the Canny-Algorithm [3] is run, the image is converted to grayscale first [2]. The result-return-part has got two new functions: in [4], we remove the axis we had in previous examples, and [5] gives the figure a title.
